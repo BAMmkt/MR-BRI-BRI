@@ -123,7 +123,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero-foto img { width: 100%; aspect-ratio: 420 / 475; object-fit: cover; border-radius: var(--raio-grande); }
 .hero-fita { position: absolute; width: 60%; height: auto; left: -22%; bottom: -8%; z-index: -1; pointer-events: none; }
 .hero-selo { position: absolute; right: -8px; bottom: 28px; }
-.hero-foto .hero-carimbo { position: absolute; top: -28px; left: -28px; width: 136px; aspect-ratio: 1; border-radius: 50%; transform: rotate(-8deg); filter: drop-shadow(0 6px 14px rgba(86, 34, 38, 0.25)); }
+.hero-foto .hero-carimbo { position: absolute; top: -28px; left: -28px; width: 148px; aspect-ratio: 1; border-radius: 50%; transform: rotate(-8deg); filter: drop-shadow(0 6px 14px rgba(86, 34, 38, 0.25)); }
 
 /* destaques */
 .destaques { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--espaco-4); }
@@ -136,7 +136,18 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* sobre */
 .sobre-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--espaco-7); align-items: center; }
 .sobre-texto { display: flex; flex-direction: column; gap: var(--espaco-4); }
-.sobre-foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--raio-grande); }
+.galeria { position: relative; aspect-ratio: 4 / 5; border-radius: var(--raio-grande); overflow: hidden; background: var(--vinho-escuro); }
+.galeria img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s ease; }
+.galeria img.ativa { opacity: 1; }
+.galeria-controles { position: absolute; left: 50%; bottom: var(--espaco-4); transform: translateX(-50%); display: flex; align-items: center; gap: var(--espaco-1); padding: 2px 8px 2px 4px; border-radius: var(--raio-pilula); background: rgba(86, 34, 38, 0.6); backdrop-filter: blur(6px); }
+.galeria-controles button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--sobre-marca); cursor: pointer; }
+.galeria-controles :focus-visible { outline-color: var(--sobre-marca); outline-offset: 0; }
+.galeria-pausa svg { width: 14px; height: 14px; }
+.galeria-pontos { display: flex; }
+.galeria-pontos button { width: 24px; }
+.galeria-pontos button::before { content: ""; width: 8px; height: 8px; border-radius: var(--raio-pilula); background: rgba(255, 250, 238, 0.5); transition: width .3s, background-color .3s; }
+.galeria-pontos button:hover::before { background: rgba(255, 250, 238, 0.8); }
+.galeria-pontos button[aria-current="true"]::before { width: 16px; background: var(--sobre-marca); }
 .numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--espaco-4); margin-top: var(--espaco-3); }
 .numero { padding: var(--espaco-4) 0; border-top: var(--linha-fina) solid var(--linha); }
 .numero strong { display: block; font-weight: 400; font-size: 34px; line-height: 1; color: var(--marca); margin-bottom: var(--espaco-1); font-variant-numeric: lining-nums tabular-nums; }
@@ -233,7 +244,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .sobre-grid, .eclairs-grid, .eventos-grid, .contato-grid { grid-template-columns: 1fr; }
   .eclairs-fotos { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sobre-foto { order: -1; }
-  .sobre-foto img, .eventos-foto img { aspect-ratio: 16 / 10; }
+  .galeria, .eventos-foto img { aspect-ratio: 16 / 10; }
   .rodape .container { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
@@ -256,7 +267,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   .formulario { padding: var(--espaco-5); border-radius: var(--raio-medio); }
   .cardapio-orcamento { padding: var(--espaco-5); border-radius: var(--raio-medio); }
   .hero-selo { right: 0; bottom: 16px; }
-  .hero-foto .hero-carimbo { width: 96px; top: -16px; left: -12px; }
+  .hero-foto .hero-carimbo { width: 104px; top: -16px; left: -12px; }
+  .galeria { border-radius: var(--raio-medio); }
   .cardapio-cabecalho img { width: 120px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .galeria img, .galeria-pontos button::before { transition: none; } }

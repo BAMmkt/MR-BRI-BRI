@@ -95,6 +95,74 @@
     });
   }
 
+  // Galeria de fotos (seção Sobre): troca suave, com pausa e pontos para escolher a foto
+  var ICONE_PAUSA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+  var ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-galeria]'), function (galeria) {
+    var fotos = Array.prototype.slice.call(galeria.querySelectorAll('img'));
+    if (fotos.length < 2) return;
+    var atual = 0;
+    var relogio = null;
+    var pausada = semMovimento;
+    var visivel = !('IntersectionObserver' in window);
+    var mouseEmCima = false;
+
+    var controles = document.createElement('div');
+    controles.className = 'galeria-controles';
+    var pausa = document.createElement('button');
+    pausa.type = 'button';
+    pausa.className = 'galeria-pausa';
+    var listaPontos = document.createElement('div');
+    listaPontos.className = 'galeria-pontos';
+    var pontos = fotos.map(function (foto, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Mostrar foto ' + (i + 1) + ' de ' + fotos.length);
+      b.addEventListener('click', function () { mostrar(i); reiniciar(); });
+      listaPontos.appendChild(b);
+      return b;
+    });
+    controles.appendChild(pausa);
+    controles.appendChild(listaPontos);
+    galeria.appendChild(controles);
+
+    function mostrar(i) {
+      atual = (i + fotos.length) % fotos.length;
+      fotos.forEach(function (f, j) { f.classList.toggle('ativa', j === atual); });
+      pontos.forEach(function (b, j) {
+        if (j === atual) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      });
+    }
+    function atualizarPausa() {
+      pausa.innerHTML = pausada ? ICONE_PLAY : ICONE_PAUSA;
+      pausa.setAttribute('aria-label', pausada ? 'Continuar a troca de fotos' : 'Pausar a troca de fotos');
+    }
+    function reiniciar() {
+      window.clearInterval(relogio);
+      relogio = null;
+      if (!pausada && visivel && !mouseEmCima && !document.hidden) {
+        relogio = window.setInterval(function () { mostrar(atual + 1); }, 5000);
+      }
+    }
+
+    pausa.addEventListener('click', function () { pausada = !pausada; atualizarPausa(); reiniciar(); });
+    if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+      galeria.addEventListener('mouseenter', function () { mouseEmCima = true; reiniciar(); });
+      galeria.addEventListener('mouseleave', function () { mouseEmCima = false; reiniciar(); });
+    }
+    document.addEventListener('visibilitychange', reiniciar);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entradas) {
+        visivel = entradas[0].isIntersecting;
+        reiniciar();
+      }, { threshold: 0.3 }).observe(galeria);
+    }
+
+    mostrar(0);
+    atualizarPausa();
+    reiniciar();
+  });
+
   // Ano do rodapé
   var ano = document.getElementById('ano');
   if (ano) ano.textContent = String(new Date().getFullYear());
